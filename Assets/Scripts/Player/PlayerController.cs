@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,18 +14,17 @@ public class PlayerController : MonoBehaviour
     private PlayerState playerState;
 
     // Movement variables
-    [SerializeField] private float moveDirection;
+    private float moveDirection;
     private float speed = 5;
+    private float verticalSpeed = 10;
+    private float acceleration = 10;
 
     // Jump variables
     private Rigidbody playerRb;
     private float jumpForce = 250;
 
-    void Update()
+    void Start()
     {
-        // Get move direction from input action reference
-        moveDirection = move.action.ReadValue<float>();
-
         // Get player rigidbody
         playerRb = GetComponent<Rigidbody>();
 
@@ -32,10 +32,30 @@ public class PlayerController : MonoBehaviour
         playerState = GetComponent<PlayerState>();
     }
 
+    void Update()
+    {
+        // Get move direction from input action reference
+        moveDirection = move.action.ReadValue<float>();
+    }
+
     void FixedUpdate()
     {
         // Move player on player input
-        transform.Translate(moveDirection * speed * Time.deltaTime * Vector2.right);
+        playerRb.AddForce(moveDirection * acceleration * Vector3.right, ForceMode.Impulse);
+
+        // Bounding Speed
+        if (playerRb.linearVelocity.x > speed)
+        {
+            playerRb.AddForce(acceleration * Vector3.left, ForceMode.Impulse);
+        }
+        if (playerRb.linearVelocity.x < -speed)
+        {
+            playerRb.AddForce(acceleration * Vector3.right, ForceMode.Impulse);
+        }
+        if (playerRb.linearVelocity.y > verticalSpeed)
+        {
+            playerRb.AddForce(jumpForce * Vector3.down, ForceMode.Impulse);
+        }
     }
 
     void OnEnable()
