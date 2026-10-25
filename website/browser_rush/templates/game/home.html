@@ -6,4 +6,13 @@
 <body> 
     <h1>Welcome to Browser Rush!</h1>
 </body> 
-</hmtl>
+{% if user.is_authenticated %}
+  <p>Logged in as {{ user.username }}</p>
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Log out</button>
+  </form>
+{% else %}
+  <a href="{% url 'login' %}">Log in</a>
+{% endif %}
+</html>
