@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8780850839593514565}
   - component: {fileID: 926103062686993966}
   - component: {fileID: 858573156107225050}
+  - component: {fileID: 7782613249707488273}
   m_Layer: 0
   m_Name: Platform
   m_TagString: Ground
@@ -125,3 +126,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e06b78194673d9429bf045142811730, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoveLeft
+--- !u!114 &7782613249707488273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681040441545366332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19bdc50f324f827468b0f1d62bb989f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CullOnDeathBarrier
