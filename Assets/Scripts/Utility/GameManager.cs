@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -9,6 +10,14 @@ public class GameManager : MonoBehaviour
     private float upperScreenBound = 9;
     private float spawnOffset = 20;
     private GameObject player;
+    [SerializeField] private TextMeshProUGUI timerText;
+    private float time = 0;
+
+    void FixedUpdate()
+    {
+        time += Time.deltaTime;
+        timerText.text = "Score: " + Mathf.FloorToInt(time);
+    }
 
     void Start()
     {
