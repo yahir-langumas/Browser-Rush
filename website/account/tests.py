@@ -22,3 +22,31 @@ class LoginLogoutTestCase(TestCase):
         self.client.login(username="testuser", password="testpassword")
         response = self.client.post(reverse("logout"))
         self.assertFalse(response.wsgi_request.user.is_authenticated)
+
+class RegisterTestCase(TestCase):
+    def test_register_page_loads(self):
+        # checks if the register page opens and shows the register template
+        response = self.client.get(reverse("register"))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "registration/register.html")
+
+    def test_register_creates_user_and_logs_in(self):
+        # checks if submitting the form creates the user, logs them in, and sends them to the home page
+        response = self.client.post(reverse("register"), {
+            "username": "newuser",
+            "password1": "browser-rush-2026",
+            "password2": "browser-rush-2026",
+        })
+        self.assertRedirects(response, reverse("home"))
+        self.assertTrue(User.objects.filter(username="newuser").exists())
+        self.assertTrue(response.wsgi_request.user.is_authenticated)
+
+    def test_register_rejects_mismatched_passwords(self):
+        # checks if the form shows the page again without creating a user when the passwords do not match
+        response = self.client.post(reverse("register"), {
+            "username": "newuser",
+            "password1": "browser-rush-2026",
+            "password2": "different-password-2026",
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(User.objects.filter(username="newuser").exists())
