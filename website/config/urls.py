@@ -22,6 +22,7 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
+    path('game-build/<str:filename>', views.unity_build, name='unity_build'),
     path('accounts/register/', account_views.register, name='register'),
     # Built-in login/logout pages
     path('accounts/', include('django.contrib.auth.urls')),

@@ -1,28 +1,42 @@
-<!DOCTYPE html> 
-<html> 
-<head> 
+<!DOCTYPE html>
+<html>
+<head>
     <title>Browser Rush</title>
-</head> 
-<body> 
+</head>
+<body>
     <h1>Welcome to Browser Rush!</h1>
-    <button>Play</button>
-    <div style="
-    width: 1000px;
-    height: 600px;
-    border: 3px solid black;
-    margin: 50px auto;
-    ">
-    Unity game will go here
-</div>
-</body> 
-{% if user.is_authenticated %}
-  <p>Logged in as {{ user.username }}</p>
-  <form method="post" action="{% url 'logout' %}">
-    {% csrf_token %}
-    <button type="submit">Log out</button>
-  </form>
-{% else %}
-  <a href="{% url 'login' %}">Log in</a>
-  <a href="{% url 'register' %}">Register</a>
-{% endif %}
+    <button id="play-button">Play</button>
+
+    <canvas id="unity-canvas" width="1000" height="600" tabindex="-1"
+            style="display:block; width:1000px; height:600px; margin:50px auto;
+                   border:3px solid black; background:#231F20;"></canvas>
+
+    {% if user.is_authenticated %}
+      <p>Logged in as {{ user.username }}</p>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a>
+      <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+      <!-- Unity game will go here -->
+    <script src="{% url 'unity_build' 'Build.loader.js' %}"></script>
+    <script>
+      document.getElementById("play-button").addEventListener("click", function () {
+        this.disabled = true;
+        createUnityInstance(document.getElementById("unity-canvas"), {
+          dataUrl:      "{% url 'unity_build' 'Build.data.br' %}",
+          frameworkUrl: "{% url 'unity_build' 'Build.framework.js.br' %}",
+          codeUrl:      "{% url 'unity_build' 'Build.wasm.br' %}",
+          companyName:  "DefaultCompany",
+          productName:  "Browser Rush",
+          productVersion: "1.0",
+        }).catch(function (err) {
+          alert(err);
+        });
+      });
+    </script>
+</body>
 </html>
