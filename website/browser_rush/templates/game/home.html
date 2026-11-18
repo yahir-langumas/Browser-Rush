@@ -1,42 +1,105 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
     <title>Browser Rush</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <style>
+        body {
+            margin: 0;
+            background-color: rgb(167, 156, 150);
+            color: black;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+        }
+        .page {
+            padding: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        #unity-canvas {
+            display: block;
+            width: 1000px;
+            height: 600px;
+            margin: 0 auto 25px auto;
+            border: 3px solid black;
+            background-color: #231F20;
+        }
+        #play-button {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            padding: 12px 30px;
+            cursor: pointer;
+        }
+        .account-section {
+            margin-top: 20px;
+        }
+        .account-section a {
+            color: black;
+            font-weight: 600;
+        }
+        .logout-button {
+            font-family: 'Orbitron', sans-serif;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Browser Rush!</h1>
-    <button id="play-button">Play</button>
-
-    <canvas id="unity-canvas" width="1000" height="600" tabindex="-1"
-            style="display:block; width:1000px; height:600px; margin:50px auto;
-                   border:3px solid black; background:#231F20;"></canvas>
-
-    {% if user.is_authenticated %}
-      <p>Logged in as {{ user.username }}</p>
-      <form method="post" action="{% url 'logout' %}">
-        {% csrf_token %}
-        <button type="submit">Log out</button>
-      </form>
-    {% else %}
-      <a href="{% url 'login' %}">Log in</a>
-      <a href="{% url 'register' %}">Register</a>
-    {% endif %}
-      <!-- Unity game will go here -->
+    <main class="page">
+        <h1 class="title">Browser Rush</h1>
+        <canvas
+            id="unity-canvas"
+            width="1000"
+            height="600"
+            tabindex="-1">
+        </canvas>
+        <button id="play-button">Play</button>
+        <div class="account-section">
+            {% if user.is_authenticated %}
+                <p>Logged in as {{ user.username }}</p>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-button">
+                        Log out
+                    </button>
+                </form>
+            {% else %}
+                <p>
+                    <a href="{% url 'login' %}">Log in</a>
+                    |
+                    <a href="{% url 'register' %}">Register</a>
+                </p>
+            {% endif %}
+        </div>
+    </main>
     <script src="{% url 'unity_build' 'Build.loader.js' %}"></script>
     <script>
-      document.getElementById("play-button").addEventListener("click", function () {
-        this.disabled = true;
-        createUnityInstance(document.getElementById("unity-canvas"), {
-          dataUrl:      "{% url 'unity_build' 'Build.data.br' %}",
-          frameworkUrl: "{% url 'unity_build' 'Build.framework.js.br' %}",
-          codeUrl:      "{% url 'unity_build' 'Build.wasm.br' %}",
-          companyName:  "DefaultCompany",
-          productName:  "Browser Rush",
-          productVersion: "1.0",
-        }).catch(function (err) {
-          alert(err);
-        });
-      });
+        document
+            .getElementById("play-button")
+            .addEventListener("click", function () {
+                this.disabled = true;
+                createUnityInstance(
+                    document.getElementById("unity-canvas"),
+                    {
+                        dataUrl: "{% url 'unity_build' 'Build.data.br' %}",
+                        frameworkUrl: "{% url 'unity_build' 'Build.framework.js.br' %}",
+                        codeUrl: "{% url 'unity_build' 'Build.wasm.br' %}",
+                        companyName: "DefaultCompany",
+                        productName: "Browser Rush",
+                        productVersion: "1.0"
+                    }
+                ).catch(function (err) {
+                    alert(err);
+                });
+            });
     </script>
 </body>
 </html>
