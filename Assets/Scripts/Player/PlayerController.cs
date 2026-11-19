@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -9,6 +10,9 @@ public class PlayerController : MonoBehaviour
     // Input action references
     [SerializeField] private InputActionReference move;
     [SerializeField] private InputActionReference jump;
+    [SerializeField] private GameManager gameManager;
+    [SerializeField] private CinemachineCamera cinemachineCamera;
+    [SerializeField] private Camera camera;
 
     // Player state reference
     private PlayerState playerState;
@@ -74,12 +78,34 @@ public class PlayerController : MonoBehaviour
         if (playerState.hasFirstJump && playerState.hasDoubleJump)
         {
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            playerState.hasFirstJump = false;    
+            playerState.hasFirstJump = false;
         }
         else if(playerState.hasDoubleJump)
         {
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             playerState.hasDoubleJump = false; 
+        }
+    }
+
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if(collision.gameObject.tag == "Kill")
+        {
+            camera.GetComponent<CinemachineBrain>().enabled = false;
+            Destroy(cinemachineCamera);
+            Destroy(gameObject);
+            gameManager.gameOver = true;
+        }
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if(other.tag == "Kill")
+        {
+            camera.GetComponent<CinemachineBrain>().enabled = false;
+            Destroy(cinemachineCamera);
+            Destroy(gameObject);
         }
     }
 }
