@@ -34,6 +34,7 @@ class RegisterTestCase(TestCase):
         # checks if submitting the form creates the user, logs them in, and sends them to the home page
         response = self.client.post(reverse("register"), {
             "username": "newuser",
+            "display_name": "Rocket",
             "password1": "browser-rush-2026",
             "password2": "browser-rush-2026",
         })
@@ -45,8 +46,46 @@ class RegisterTestCase(TestCase):
         # checks if the form shows the page again without creating a user when the passwords do not match
         response = self.client.post(reverse("register"), {
             "username": "newuser",
+            "display_name": "Rocket",
             "password1": "browser-rush-2026",
             "password2": "different-password-2026",
         })
         self.assertEqual(response.status_code, 200)
+        self.assertFalse(User.objects.filter(username="newuser").exists())
+
+class DisplayNameTestCase(TestCase):
+    def register(self, username="newuser", display_name="Rocket"):
+        return self.client.post(reverse("register"), {
+            "username": username,
+            "display_name": display_name,
+            "password1": "browser-rush-2026",
+            "password2": "browser-rush-2026",
+        })
+
+    def test_register_saves_display_name(self):
+        # the display name typed at sign-up is stored on the new user's profile
+        self.register(display_name="Rocket")
+        self.assertEqual(User.objects.get(username="newuser").profile.display_name, "Rocket")
+
+    def test_display_name_is_required(self):
+        # signing up without a display name is refused
+        self.register(display_name="")
+        self.assertFalse(User.objects.filter(username="newuser").exists())
+
+    def test_display_name_cannot_match_username(self):
+        # the display name is public, so it must not give away the username (any capitalization)
+        response = self.register(username="newuser", display_name="NewUser")
+        self.assertContains(response, "must be different from your username")
+        self.assertFalse(User.objects.filter(username="newuser").exists())
+
+    def test_display_name_must_be_unique_ignoring_case(self):
+        # two players cannot both be "Rocket" and "rocket"
+        self.register(username="first", display_name="Rocket")
+        response = self.register(username="second", display_name="rocket")
+        self.assertContains(response, "already taken")
+        self.assertFalse(User.objects.filter(username="second").exists())
+
+    def test_display_name_rejects_symbols(self):
+        # only letters, numbers, spaces, - and _ are allowed
+        self.register(display_name="<script>")
         self.assertFalse(User.objects.filter(username="newuser").exists())
