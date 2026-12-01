@@ -1,0 +1,17 @@
+# Local PostgreSQL
+# Start it with:  docker compose up -d
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: browser_rush
+      POSTGRES_USER: browser_rush
+      POSTGRES_PASSWORD: browser_rush
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
