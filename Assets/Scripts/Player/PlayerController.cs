@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.CompilerServices;
 using Unity.Cinemachine;
 using Unity.VisualScripting;
@@ -13,6 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private CinemachineCamera cinemachineCamera;
     [SerializeField] private Camera camera;
+    [SerializeField] private ScoreBridge sb;
 
     // Player state reference
     private PlayerState playerState;
@@ -95,6 +97,7 @@ public class PlayerController : MonoBehaviour
             camera.GetComponent<CinemachineBrain>().enabled = false;
             Destroy(cinemachineCamera);
             Destroy(gameObject);
+            sb.PublishScore((int)gameManager.score);
             gameManager.gameOver = true;
         }
     }

@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     private float upperScreenBound = 9;
     private float spawnOffset = 20;
     private float scoreSpeed = 10;
+    public float score = 0;
     private GameObject player;
     public bool gameOver = false;
     [SerializeField] private UIHandler uIHandler;
@@ -29,8 +30,8 @@ public class GameManager : MonoBehaviour
         if (!gameOver)
         {
             time += Time.deltaTime;
-            
-            timerText.text = "Score: " + Mathf.FloorToInt(time) * scoreSpeed;
+            score = Mathf.FloorToInt(time) * scoreSpeed;
+            timerText.text = "Score: " + score;
         }
         else
         {
