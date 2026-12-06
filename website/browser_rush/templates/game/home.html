@@ -135,9 +135,9 @@
                 createUnityInstance(
                     document.getElementById("unity-canvas"),
                     {
-                        dataUrl: "{% url 'unity_build' 'Build.data.br' %}",
-                        frameworkUrl: "{% url 'unity_build' 'Build.framework.js.br' %}",
-                        codeUrl: "{% url 'unity_build' 'Build.wasm.br' %}",
+                        dataUrl: "{% url 'unity_build' 'Build.data.unityweb' %}",
+                        frameworkUrl: "{% url 'unity_build' 'Build.framework.js.unityweb' %}",
+                        codeUrl: "{% url 'unity_build' 'Build.wasm.unityweb' %}",
                         companyName: "DefaultCompany",
                         productName: "Browser Rush",
                         productVersion: "1.0"
@@ -204,6 +204,12 @@
                 return response.ok;
             });
         };
+
+        // The Unity game (ScoreBridge.jslib) fires this event once when the player dies.
+        window.addEventListener("unity:score", function (event) {
+            const score = event.detail && event.detail.score;
+            if (Number.isFinite(score)) window.submitScore(score);
+        });
 
         loadLeaderboard();
         setInterval(loadLeaderboard, 60000);

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} - Browser Rush</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <style>
+        /* Same colors, font and borders as the home page */
+        body {
+            margin: 0;
+            background-color: rgb(167, 156, 150);
+            color: black;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+        }
+        .page {
+            padding: 30px;
+        }
+        .title {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 0 0 30px 0;
+        }
+        .title a {
+            color: black;
+            text-decoration: none;
+        }
+        .auth-card {
+            max-width: 400px;
+            margin: 0 auto;
+            border: 3px solid black;
+            background-color: rgb(190, 181, 176);
+            padding: 20px 25px 25px 25px;
+            text-align: left;
+        }
+        .auth-card h2 {
+            margin: 0 0 20px 0;
+            font-size: 24px;
+            text-align: center;
+        }
+        .field {
+            margin-bottom: 18px;
+        }
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .field input {
+            box-sizing: border-box;
+            width: 100%;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            padding: 8px 10px;
+            border: 2px solid black;
+            background-color: rgb(212, 205, 201);
+        }
+        .field input:focus {
+            outline: 3px solid #231F20;
+            outline-offset: 1px;
+            background-color: white;
+        }
+        .help-text {
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+        .help-text ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .errors {
+            list-style: none;
+            margin: 0 0 8px 0;
+            padding: 8px 10px;
+            border: 2px solid rgb(140, 20, 20);
+            background-color: rgb(230, 200, 195);
+            color: rgb(140, 20, 20);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .submit-button {
+            display: block;
+            width: 100%;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            padding: 12px 30px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+        .switch-link {
+            margin: 20px 0 0 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        .switch-link a,
+        .back-link a {
+            color: black;
+            font-weight: 600;
+        }
+        .back-link {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <h1 class="title"><a href="{% url 'home' %}">Browser Rush</a></h1>
+        <section class="auth-card">
+            <h2>{% block heading %}{% endblock %}</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <ul class="errors">
+                        {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+                {% for field in form %}
+                    <div class="field">
+                        {% if field.errors %}
+                            <ul class="errors" id="{{ field.auto_id }}_errors">
+                                {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.help_text %}
+                            <div class="help-text">{{ field.help_text }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                {% block extra_fields %}{% endblock %}
+                <button type="submit" class="submit-button">{% block button %}{% endblock %}</button>
+            </form>
+            <p class="switch-link">{% block switch_link %}{% endblock %}</p>
+        </section>
+        <p class="back-link"><a href="{% url 'home' %}">Back to game</a></p>
+    </main>
+</body>
+</html>

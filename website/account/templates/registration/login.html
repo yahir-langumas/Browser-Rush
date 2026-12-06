@@ -1,15 +1,15 @@
+{% extends "registration/auth_base.html" %}
 
-<!DOCTYPE html>
-<html> 
-<head> 
-    <title>Login</title>
-</head> 
-<body> 
-    <h2>Login</h2> 
-    <form method="post"> 
-        {% csrf_token %} 
-        {{ form.as_p }} 
-        <button type="submit">Login</button>
-    </form> 
-</body> 
-</html> 
+{% block title %}Log in{% endblock %}
+{% block heading %}Log in{% endblock %}
+
+{% block extra_fields %}
+    {# Sends the player back to the page they came from after logging in #}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{% endblock %}
+
+{% block button %}Log in{% endblock %}
+
+{% block switch_link %}
+    Don't have an account? <a href="{% url 'register' %}">Register</a>
+{% endblock %}

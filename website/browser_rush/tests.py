@@ -134,3 +134,4 @@ class HomePageLeaderboardTestCase(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, 'id="leaderboard"')
         self.assertContains(response, "window.submitScore")
+        self.assertContains(response, "unity:score")  # listens for the game's score event
