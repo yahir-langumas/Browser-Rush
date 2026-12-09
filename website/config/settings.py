@@ -21,12 +21,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-y(80v=!j%q(1m8(gs^pqrpg7-wgo#g+sa9l*g&!%@-8st^7&e0'
+# In production (Docker) the real key comes from DJANGO_SECRET_KEY in the .env file.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-y(80v=!j%q(1m8(gs^pqrpg7-wgo#g+sa9l*g&!%@-8st^7&e0',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# On by default for local work; docker-compose.prod.yml always turns it off.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() == 'true'
 
-ALLOWED_HOSTS = []
+# Comma-separated, e.g. "203.0.113.10,browserrush.example.com".
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()]
+
+# Full origins (with http:// or https://) allowed to send logins and score posts.
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()]
 
 
 # Application definition
@@ -44,6 +53,8 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    # Serves the collected static files when DEBUG is off (no separate web server needed).
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -124,6 +135,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+# collectstatic copies every static file here; WhiteNoise serves them from it.
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
