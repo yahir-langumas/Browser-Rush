@@ -1,5 +1,7 @@
 # Browser Rush
 
+[Try live site here](https://browserrush.0fq2cg9mvkzy8.us-east-2.cs.amazonlightsail.com/)
+
 Browser Rush is a CS 222 team project focused on creating a 2D browser-based platformer game.
 
 ## Team 27
