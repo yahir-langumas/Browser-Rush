@@ -11,6 +11,21 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A PostgreSQL server for the tests, using the same credentials as docker-compose.yml.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: browser_rush
+          POSTGRES_USER: browser_rush
+          POSTGRES_PASSWORD: browser_rush
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         # The Django project lives in the website folder, not the repo root.
