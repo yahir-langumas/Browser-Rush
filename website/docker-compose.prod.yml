@@ -1,5 +1,4 @@
 # Production: the website plus its PostgreSQL database.
-# Start it with:  docker compose -f docker-compose.prod.yml up -d --build
 services:
   web:
     build: .

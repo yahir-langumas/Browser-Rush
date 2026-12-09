@@ -1,5 +1,5 @@
 # Local PostgreSQL
-# Start it with:  docker compose up -d
+
 services:
   db:
     image: postgres:17
