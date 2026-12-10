@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference jump;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private CinemachineCamera cinemachineCamera;
-    [SerializeField] private Camera camera;
+    [SerializeField] private Camera playerCamera;
     [SerializeField] private ScoreBridge sb;
 
     // Player state reference
@@ -58,10 +58,7 @@ public class PlayerController : MonoBehaviour
         {
             playerRb.AddForce(acceleration * Vector3.right, ForceMode.Impulse);
         }
-        if (playerRb.linearVelocity.y > verticalSpeed)
-        {
-            playerRb.AddForce(jumpForce * Vector3.down, ForceMode.Impulse);
-        }
+        
     }
 
     void OnEnable()
@@ -77,13 +74,23 @@ public class PlayerController : MonoBehaviour
     // Jump function / behavior
     void Jump(InputAction.CallbackContext obj)
     {
+        Vector3 currentSpeed = playerRb.linearVelocity;
         if (playerState.hasFirstJump && playerState.hasDoubleJump)
         {
+            if (currentSpeed.y < 0)
+            {
+                playerRb.linearVelocity = new Vector3(currentSpeed.x, 0, currentSpeed.z);
+            }
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             playerState.hasFirstJump = false;
         }
         else if(playerState.hasDoubleJump)
         {
+            if (currentSpeed.y < 0)
+            {
+                playerRb.linearVelocity = new Vector3(currentSpeed.x, 0, currentSpeed.z);
+            }
+            playerRb.linearVelocity = new Vector3(currentSpeed.x, 0, currentSpeed.z);
             playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             playerState.hasDoubleJump = false; 
         }
@@ -94,11 +101,11 @@ public class PlayerController : MonoBehaviour
     {
         if(collision.gameObject.tag == "Kill")
         {
-            camera.GetComponent<CinemachineBrain>().enabled = false;
+            playerCamera.GetComponent<CinemachineBrain>().enabled = false;
             Destroy(cinemachineCamera);
-            Destroy(gameObject);
             sb.PublishScore((int)gameManager.score);
             gameManager.gameOver = true;
+            Destroy(gameObject);
         }
     }
 
@@ -106,9 +113,13 @@ public class PlayerController : MonoBehaviour
     {
         if(other.tag == "Kill")
         {
-            camera.GetComponent<CinemachineBrain>().enabled = false;
+            playerCamera.GetComponent<CinemachineBrain>().enabled = false;
             Destroy(cinemachineCamera);
             Destroy(gameObject);
+        }else if(other.tag == "Coin")
+        {
+            gameManager.additiveScore += 100;
+            Destroy(other.gameObject);
         }
     }
 }

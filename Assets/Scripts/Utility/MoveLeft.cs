@@ -15,6 +15,9 @@ public class MoveLeft : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        transform.Translate(gameManager.scrollSpeed * Vector3.left * Time.deltaTime);
+        if (!gameManager.gameOver)
+        {
+            transform.Translate(gameManager.scrollSpeed * Vector3.left * Time.deltaTime);
+        }
     }
 }

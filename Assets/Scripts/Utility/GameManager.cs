@@ -9,12 +9,14 @@ using UnityEngine.UIElements;
 public class GameManager : MonoBehaviour
 {
     public float scrollSpeed;
-    public GameObject platform;
+    public GameObject[] platform;
     private float lowerScreenBound = 1;
-    private float upperScreenBound = 9;
-    private float spawnOffset = 20;
-    private float scoreSpeed = 10;
+    private float upperScreenBound = 7.5f;
+    private float spawnMin = 5;
+    private float spawnMax = 15;
+    private float scoreSpeed = 0.25f;
     public float score = 0;
+    public float additiveScore = 0;
     private GameObject player;
     public bool gameOver = false;
     [SerializeField] private UIHandler uIHandler;
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject restartButton;
     [SerializeField] private TextMeshProUGUI finalScoreText;
     [SerializeField] private GameObject returnMenuButton;
+    [SerializeField] private GameObject currPlatform;
     private float time = 0;
 
     void FixedUpdate()
@@ -30,8 +33,8 @@ public class GameManager : MonoBehaviour
         if (!gameOver)
         {
             time += Time.deltaTime;
-            score = Mathf.FloorToInt(time) * scoreSpeed;
-            timerText.text = "Score: " + score;
+            score += Mathf.FloorToInt(time) * scoreSpeed;
+            timerText.text = "Score: " + Mathf.FloorToInt(score + additiveScore);
         }
         else
         {
@@ -54,11 +57,14 @@ public class GameManager : MonoBehaviour
     {
         if (!gameOver)
         {
-            yield return new WaitForSeconds(1f);
+            int randomIndex = Random.Range(0, platform.Length);
+            float platformSpawnTime = Random.Range(0.5f, 2f);
+            float spawnOffset = Random.Range(spawnMin, spawnMax);
+            yield return new WaitForSeconds(platformSpawnTime);
             float y = Random.Range(lowerScreenBound, upperScreenBound);
             if (player != null)
             {
-                Instantiate(platform, new Vector3(player.transform.position.x + spawnOffset, y, 0), platform.transform.rotation);
+                currPlatform = Instantiate(platform[randomIndex], new Vector3(currPlatform.transform.position.x + spawnOffset, y, 0), platform[randomIndex].transform.rotation);
                 StartCoroutine(SpawnPlatforms());
             }
         }

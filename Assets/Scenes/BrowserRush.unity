@@ -803,9 +803,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1224090136}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -835, y: 495}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 125, y: -45}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &252729009
@@ -855,8 +855,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -894,7 +894,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -272.7073, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1503,7 +1503,8 @@ MonoBehaviour:
   jump: {fileID: -2099379676528639254, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   gameManager: {fileID: 1789713950}
   cinemachineCamera: {fileID: 60996847}
-  camera: {fileID: 330585545}
+  playerCamera: {fileID: 330585545}
+  sb: {fileID: 2024085407}
 --- !u!114 &611503661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2317,7 +2318,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   scrollSpeed: 5
-  platform: {fileID: 6681040441545366332, guid: c2e46f8fca2acdb41b980fb5bd85fe33, type: 3}
+  platform:
+  - {fileID: 6681040441545366332, guid: c2e46f8fca2acdb41b980fb5bd85fe33, type: 3}
+  - {fileID: 5096780216741928066, guid: 170357be112af3947b72510835933ea1, type: 3}
+  score: 0
+  additiveScore: 0
   gameOver: 0
   uIHandler: {fileID: 1841864042}
   timerText: {fileID: 252729009}
@@ -2325,6 +2330,7 @@ MonoBehaviour:
   restartButton: {fileID: 54007857}
   finalScoreText: {fileID: 231934749}
   returnMenuButton: {fileID: 651591496}
+  currPlatform: {fileID: 1906645398}
 --- !u!1001 &1795089031
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2538,6 +2544,55 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63ce55753ab41d4ea67c8ee89e6368a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIHandler
+--- !u!1 &1906645398 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6681040441545366332, guid: c2e46f8fca2acdb41b980fb5bd85fe33, type: 3}
+  m_PrefabInstance: {fileID: 1795089031}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2024085406
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2024085408}
+  - component: {fileID: 2024085407}
+  m_Layer: 0
+  m_Name: Score Bridge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2024085407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024085406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94eb0612759a34c47b47695d20ab95b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreBridge
+--- !u!4 &2024085408
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024085406}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.58735, y: 0, z: 17.65523}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2556,3 +2611,4 @@ SceneRoots:
   - {fileID: 1795089031}
   - {fileID: 1841864041}
   - {fileID: 1224090136}
+  - {fileID: 2024085408}
